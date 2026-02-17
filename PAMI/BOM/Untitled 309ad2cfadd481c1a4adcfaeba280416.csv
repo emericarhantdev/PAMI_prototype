@@ -1,0 +1,13 @@
+﻿product name,Link,Prix TTC,Source,Temporaire ?,image,number of pieces,remarques,state
+LDO_voltage_regulator,,,,,,,,
+pico_JST_connectors_for_Lipo_3.7V_battery,https://www.google.com/search?q=JST+0.8mm&newwindow=1&sca_esv=590380016&rlz=1C1CHBF_frFR891FR891&sxsrf=AM9HkKncJ5q_5e9BFHT5W9-haSqsg5yoCA%3A1702464090575&ei=Wop5ZdjRIqGckdUP5ruWWA&ved=0ahUKEwjY5vH6nIyDAxUhTqQEHeadBQsQ4dUDCBE&uact=5&oq=JST+0.8mm&gs_lp=Egxnd3Mtd2l6LXNlcnAiCUpTVCAwLjhtbTIHEAAYgAQYEzIHEAAYgAQYEzIIEAAYFhgeGBMyCBAAGBYYHhgTMggQABgWGB4YEzIIEAAYFhgeGBMyCBAAGBYYHhgTMggQABgWGB4YEzIIEAAYFhgeGBMyCBAAGBYYHhgTSJ4sUI8IWJIqcAN4AJABApgBqAigAe4kqgENMi0xLjQuMS4wLjIuMbgBA8gBAPgBAcICDRAAGIAEGIoFGEMYsAPCAhMQLhiABBiKBRhDGMcBGNEDGLADwgIIEAAYgAQYsAPCAgkQABgHGB4YsAPCAgcQABgeGLADwgIKEAAYgAQYigUYQ8ICDhAuGIAEGMcBGK8BGI4FwgIFEAAYgATCAgsQLhiABBjHARivAcICChAAGBYYHhgTGAriAwQYASBBiAYBkAYK&sclient=gws-wiz-serp,,,,,,,
+Batterie_Lipo_3.7V,https://shorturl.at/klyA4,,Amazon,OUI,BOM/Untitled/Batterie_Lipo_3%207V/2.png,1,,Received
+Moteurs,https://shorturl.at/loqBW,,AliExpress,OUI,BOM/Untitled/Moteurs/Screenshot_2023-12-11_223124.png,2,,Received
+Encodeurs_AS5048B-HTSP,https://shorturl.at/impPQ,,Mouser,NON,BOM/Untitled/Encodeurs_AS5048B-HTSP/encoderu.png,25,20→25 pour le spare,to be bought
+roulements_pour_désaxage_roues,,,,,,,,
+idler_wheel,https://www.pololu.com/product/950,,Pololu,OUI,BOM/Untitled/idler_wheel/ball_caster.png,1,Go en tester une home_made avant pcque ptin c cher pr rien,to be bought
+IR_emitter_TSAL6200,https://www.mouser.fr/ProductDetail/782-TSAL6200,,Mouser,NON,BOM/Untitled/IR_emitter_TSAL6200/Screenshot_2023-12-11_223622.png,35,30→35 pour le spare,to be bought
+battery_charger_,,,,,,,,
+IR_Receiver_TSSP77038TT,https://www.mouser.fr/ProductDetail/78-TSSP77038TT,,Mouser,NON,BOM/Untitled/IR_Receiver_TSSP77038TT/Screenshot_2023-12-11_223703.png,35,30→35 pour le spare,to be bought
+ESP32_C3,https://www.gotronic.fr/art-carte-xiao-esp32c3-35643.htm,,Go_tronic,OUI,BOM/Untitled/ESP32_C3/papa.png,1,,Received
+Drivers_TB6612FNG,https://shorturl.at/bdYZ6,,Mouser,NON,,15,10→15 pour le spare,to be bought

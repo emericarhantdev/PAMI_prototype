@@ -1,0 +1,781 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>PAMI</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="309ad2cf-add4-8015-acc5-f473737f9d3e" class="page sans"><header><div class="page-header-icon undefined"><span class="icon">🐞</span></div><h1 class="page-title" dir="auto">PAMI</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-8111-9c0a-c3bc532ebb7d" class="link-to-page"><a href="PAMI/Explication%20choix%20moteurs%20309ad2cfadd481119c0ac3bc532ebb7d.html"><span class="icon">🛵</span>Explication choix moteurs</a></figure></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-8171-be8e-d2cc632d1a3f" class="link-to-page"><a href="PAMI/Choix%20des%20capteurs%20de%20distance%20309ad2cfadd48171be8ed2cc632d1a3f.html"><span class="icon">🔦</span>Choix des capteurs de distance</a></figure></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-81c6-8c17-f61bbb4704df" class="link-to-page"><a href="PAMI/Explications%20choix%20%C2%B5-controleur%20309ad2cfadd481c68c17f61bbb4704df.html"><img class="icon notion-static-icon" src="https://www.notion.so/icons/computer-chip_orange.svg"/>Explications choix µ-controleur</a></figure></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-8190-81cd-e6503ca4d51b" class="link-to-page"><a href="PAMI/Explication%20choix%20batterie%20309ad2cfadd4819081cde6503ca4d51b.html"><span class="icon">🔋</span>Explication choix batterie</a></figure></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-8155-955b-d65ed8595fcf" class="link-to-page"><a href="PAMI/Choix%20encodeurs%20309ad2cfadd48155955bd65ed8595fcf.html"><span class="icon">🛞</span>Choix encodeurs</a></figure></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-8154-acc7-ee308e50541d" class="link-to-page"><a href="PAMI/Choix%20drivers%20309ad2cfadd48154acc7ee308e50541d.html"><span class="icon">🎮</span>Choix drivers</a></figure></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-8114-ac39-ca8644342314" class="link-to-page"><a href="PAMI/Choix%20regulateur%20de%20tension%20309ad2cfadd48114ac39ca8644342314.html"><span class="icon">🔌</span>Choix regulateur de tension</a></figure></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-813d-950d-cb292af7244c" class="link-to-page"><a href="PAMI/Choix%20roue%20folle%20309ad2cfadd4813d950dcb292af7244c.html"><span class="icon">♿</span>Choix roue folle</a></figure></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-8188-af2e-d3280b4f92e7" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-811e-91d4-d6cfa1fa7a32" class="link-to-page"><a href="PAMI/BOM%20309ad2cfadd4811e91d4d6cfa1fa7a32.html"><span class="icon">✅</span>BOM</a></figure></div><div style="display:contents" dir="auto"><ul id="309ad2cf-add4-81ff-8882-d2366c4689db" class="toggle"><li><details open=""><summary><strong>♦ Archi PAMI</strong></summary><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-81c4-b426-d15ca34c5cb3"><div class="source"><a href="PAMI/ESP32C3.xmind">ESP32C3.xmind</a></div></figure></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-81a1-9f7e-c83183a6d2ca" class="image"><a href="PAMI/Captu2re.png"><img src="PAMI/Captu2re.png"/></a></figure></div></details></li></ul></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-81e4-a9f0-e3cd75156567" class="link-to-page"><a href="PAMI/Checklist%20pres%20309ad2cfadd481e4a9f0e3cd75156567.html"><span class="icon">📰</span>Checklist pres</a></figure></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-8109-a152-f9091f437e79" class="">
+</p></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-818f-ba9e-fc643c77d077" class="">
+</p></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-8117-a0f3-f31488c14141" class="">Super méga utile :  </p></div><div style="display:contents" dir="auto"><h3 id="309ad2cf-add4-8186-9321-fc33b09ab81d" class=""><span style="border-bottom:0.05em solid">Ressources materiel:</span></h3></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-81e7-b177-e20375fc9238" class=""><strong>Roues : </strong><a href="https://gtfrobots.com/product/30mm-diameter-3mm-hole-size-aluminum-robot-wheel/">https://gtfrobots.com/product/30mm-diameter-3mm-hole-size-aluminum-robot-wheel/</a><div class="indented"><div style="display:contents" dir="auto"><ul id="309ad2cf-add4-8166-8b5e-f90e28edc6f9" class="bulleted-list"><li style="list-style-type:disc"><em>OR JSUMO : </em></li></ul></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-81a8-9334-c41ab25a14e2"><a href="https://www.jsumo.com/js2114-silicone-wheel-without-rim-1-pair" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">JS2114 Silicone Wheel (Without Rim) 1 Pair</div><div class="bookmark-description">JS2114 Silicone Wheel (Without Rim) 1 Pair price Silicone Tyres Jsumo</div></div><div class="bookmark-href"><img src="https://www.jsumo.com/Data/EditorFiles/favicon.ico" class="icon bookmark-icon"/>https://www.jsumo.com/js2114-silicone-wheel-without-rim-1-pair</div></div><img src="https://www.jsumo.com/js2114-silicone-wheel-without-rim-1-pair-4189-14-O.jpg" class="bookmark-image"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-819a-abdd-db44ba626fbd"><a href="https://www.jsumo.com/wheels" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">Robot Wheels, Silicone Wheels, Sumo Robot Wheels, Big Wheels and More | JSumo.com</div><div class="bookmark-description">Robot wheels, Sumo robot wheels, line follower wheels, Big &amp; Small Wheels. Manufactured from JSumo: High friction silicone wheels. Order Online Today!</div></div><div class="bookmark-href"><img src="https://www.jsumo.com/Data/EditorFiles/favicon.ico" class="icon bookmark-icon"/>https://www.jsumo.com/wheels</div></div><img src="https://www.jsumo.com/Data/Kategori/69.jpg" class="bookmark-image"/></a></figure></div></div></p></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-81a3-8910-e988b7c12899" class=""><strong>µ-contrôleur : </strong><div class="indented"><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-81ed-bfa8-e5da47f52414"><a href="https://www.gotronic.fr/art-carte-xiao-esp32c3-35643.htm" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">Carte XIAO ESP32C3</div><div class="bookmark-description"> Sa petite taille, son design, les interfaces WiFi et Bluetooth du microcontrôleur ESP32-C3, ses nombreuses interfaces GPIO et son faible coût en font une carte idéale pour la réalisation de projets connectés.</div></div><div class="bookmark-href"><img src="https://www.gotronic.fr/userfiles/www.gotronic.fr/apple-touch-icon.png" class="icon bookmark-icon"/>https://www.gotronic.fr/art-carte-xiao-esp32c3-35643.htm</div></div><img src="https://www.gotronic.fr/ori-carte-xiao-esp32c3-35643.jpg" class="bookmark-image"/></a></figure></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-81fd-9f9b-e3a58520e9f6" class="">
+</p></div></div></p></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-814b-9fe8-f28e0102b37c" class=""><strong>Moteurs : </strong><div class="indented"><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-818b-a186-d4fe59d72224"><a href="https://fr.aliexpress.com/item/33022320164.html?src=google&amp;albch=shopping&amp;acnt=248-630-5778&amp;slnk&amp;plac&amp;mtctp&amp;albbt=Google_7_shopping&amp;albagn=888888&amp;isSmbAutoCall=false&amp;needSmbHouyi=false&amp;ds_e_adid&amp;ds_e_matchtype&amp;ds_e_device=m&amp;ds_e_network=x&amp;ds_e_product_group_id&amp;ds_e_product_id=fr33022320164&amp;ds_e_product_merchant_id=107671311&amp;ds_e_product_country=FR&amp;ds_e_product_language=fr&amp;ds_e_product_channel=online&amp;ds_e_product_store_id&amp;ds_url_v=2&amp;albcp=20180143338&amp;albag&amp;gad_source=1&amp;aff_fcid=bfce4949fc6a41e9af2a586c4ef9a8fd-1699339532721-06540-UneMJZVf&amp;aff_fsk=UneMJZVf&amp;aff_platform=aaf&amp;sk=UneMJZVf&amp;aff_trace_key=bfce4949fc6a41e9af2a586c4ef9a8fd-1699339532721-06540-UneMJZVf&amp;terminal_id=24a3f61bdf8a43d483e6851a1f755be2&amp;afSmartRedirect=y" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title"></div></div><div class="bookmark-href"><img src="https://fr.aliexpress.com/favicon.ico" class="icon bookmark-icon"/>https://fr.aliexpress.com/item/33022320164.html?src=google&amp;albch=shopping&amp;acnt=248-630-5778&amp;slnk&amp;plac&amp;mtctp&amp;albbt=Google_7_shopping&amp;albagn=888888&amp;isSmbAutoCall=false&amp;needSmbHouyi=false&amp;ds_e_adid&amp;ds_e_matchtype&amp;ds_e_device=m&amp;ds_e_network=x&amp;ds_e_product_group_id&amp;ds_e_product_id=fr33022320164&amp;ds_e_product_merchant_id=107671311&amp;ds_e_product_country=FR&amp;ds_e_product_language=fr&amp;ds_e_product_channel=online&amp;ds_e_product_store_id&amp;ds_url_v=2&amp;albcp=20180143338&amp;albag&amp;gad_source=1&amp;aff_fcid=bfce4949fc6a41e9af2a586c4ef9a8fd-1699339532721-06540-UneMJZVf&amp;aff_fsk=UneMJZVf&amp;aff_platform=aaf&amp;sk=UneMJZVf&amp;aff_trace_key=bfce4949fc6a41e9af2a586c4ef9a8fd-1699339532721-06540-UneMJZVf&amp;terminal_id=24a3f61bdf8a43d483e6851a1f755be2&amp;afSmartRedirect=y</div></div></a><figcaption>Classic saussage motors</figcaption></figure></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-8170-8352-f3c707995274"><a href="https://fr.aliexpress.com/item/1005004985367695.html?gps-id=storeRecommendH5&amp;scm=1007.18500.300835.0&amp;scm_id=1007.18500.300835.0&amp;scm-url=1007.18500.300835.0&amp;pvid=860f8868-4081-4331-8cf1-45a4d645f8a5&amp;_t=gps-id:storeRecommendH5,scm-url:1007.18500.300835.0,pvid:860f8868-4081-4331-8cf1-45a4d645f8a5,tpp_buckets:668#2846#8109#1935&amp;pdp_npi=4@dis!EUR!4.68!4.35!!!4.90!!@210384b216993482676607767ec805!12000031245049753!rec!FR!!AB" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title"></div></div><div class="bookmark-href"><img src="https://fr.aliexpress.com/favicon.ico" class="icon bookmark-icon"/>https://fr.aliexpress.com/item/1005004985367695.html?gps-id=storeRecommendH5&amp;scm=1007.18500.300835.0&amp;scm_id=1007.18500.300835.0&amp;scm-url=1007.18500.300835.0&amp;pvid=860f8868-4081-4331-8cf1-45a4d645f8a5&amp;_t=gps-id:storeRecommendH5,scm-url:1007.18500.300835.0,pvid:860f8868-4081-4331-8cf1-45a4d645f8a5,tpp_buckets:668#2846#8109#1935&amp;pdp_npi=4@dis!EUR!4.68!4.35!!!4.90!!@210384b216993482676607767ec805!12000031245049753!rec!FR!!AB</div></div></a><figcaption>Right-angled motors</figcaption></figure></div></div></p></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-81cc-b136-cc133adaae37" class=""><strong>Batteries : </strong><div class="indented"><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-81e9-9935-fcf4380cee65"><a href="https://www.amazon.fr/955565-Rechargeable-électroniques-Alimentation-Replacement/dp/B0BG82T39Y/ref=asc_df_B0BG82T39Y/?tag=googshopfr-21&amp;linkCode=df0&amp;hvadid=603216004939&amp;hvpos=&amp;hvnetw=g&amp;hvrand=14541083133024952336&amp;hvpone=&amp;hvptwo=&amp;hvqmt=&amp;hvdev=m&amp;hvdvcmdl=&amp;hvlocint=&amp;hvlocphy=1006094&amp;hvtargid=pla-1945529936855&amp;psc=1" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title"></div></div><div class="bookmark-href">https://www.amazon.fr/955565-Rechargeable-électroniques-Alimentation-Replacement/dp/B0BG82T39Y/ref=asc_df_B0BG82T39Y/?tag=googshopfr-21&amp;linkCode=df0&amp;hvadid=603216004939&amp;hvpos=&amp;hvnetw=g&amp;hvrand=14541083133024952336&amp;hvpone=&amp;hvptwo=&amp;hvqmt=&amp;hvdev=m&amp;hvdvcmdl=&amp;hvlocint=&amp;hvlocphy=1006094&amp;hvtargid=pla-1945529936855&amp;psc=1</div></div></a></figure></div></div></p></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-81e0-ba44-c3184e0d7e76" class=""><strong>IR sensors :</strong><div class="indented"><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-81f5-84a1-fc28c630537f"><a href="https://www.mouser.fr/ProductDetail/Vishay-Semiconductors/TSSP77038TT?qs=lgjwDzixuo0BSIptpdJqBg==&amp;utm_source=netcomponents&amp;utm_medium=aggregator&amp;utm_campaign=TSSP77038TT&amp;utm_content=Vishay" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">Vishay TSSP77038TT</div><div class="bookmark-description">TSSP77038TT Vishay Semiconductors Récepteurs infrarouges IR SENSOR IC 38KHZ fiche technique, inventaire et tarifs</div></div><div class="bookmark-href"><img src="https://www.mouser.fr/apple-touch-icon.png" class="icon bookmark-icon"/>https://www.mouser.fr/ProductDetail/Vishay-Semiconductors/TSSP77038TT?qs=lgjwDzixuo0BSIptpdJqBg==&amp;utm_source=netcomponents&amp;utm_medium=aggregator&amp;utm_campaign=TSSP77038TT&amp;utm_content=Vishay</div></div><img src="https://www.mouser.fr/images/vishay/lrg/TSSP77038ETR_SPL.jpg" class="bookmark-image"/></a><figcaption>IR_receiver</figcaption></figure></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-819c-b20b-c07c56294964"><a href="https://www.mouser.fr/ProductDetail/782-TSAL6200" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">Vishay TSAL6200</div><div class="bookmark-description">TSAL6200 Vishay Semiconductors Emetteurs infrarouges - Haute puissance 940nm,T-1.75 72mW/sr,+/-17deg. fiche technique, inventaire et tarifs</div></div><div class="bookmark-href"><img src="https://www.mouser.fr/apple-touch-icon.png" class="icon bookmark-icon"/>https://www.mouser.fr/ProductDetail/782-TSAL6200</div></div><img src="https://www.mouser.fr/images/vishay/lrg/T1_34_case_DSL.jpg" class="bookmark-image"/></a><figcaption>IR emitter</figcaption></figure></div></div></p></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-810e-bd6f-f5c1be294db5" class=""><strong>Motor Drivers :</strong><div class="indented"><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-8147-8b3c-e197729273bd"><a href="https://www.mouser.fr/ProductDetail/Toshiba/TB6612FNGC8EL?qs=rsevcuukUAy2UalRuv4E/Q==" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">Toshiba TB6612FNG,C,8,EL</div><div class="bookmark-description">TB6612FNG,C,8,EL Toshiba Contrôleurs et pilotes de moteur / de mouvement / d&#x27;allumage Brush Motor Driver IC fiche technique, inventaire et tarifs</div></div><div class="bookmark-href"><img src="https://www.mouser.fr/apple-touch-icon.png" class="icon bookmark-icon"/>https://www.mouser.fr/ProductDetail/Toshiba/TB6612FNGC8EL?qs=rsevcuukUAy2UalRuv4E/Q==</div></div><img src="https://www.mouser.fr/images/mouserelectronics/lrg/SSOP_24_SPL.jpg" class="bookmark-image"/></a><figcaption><em>Good ones</em></figcaption></figure></div></div></p></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-819a-8af6-c0db8aa03b73" class=""><strong>Encodeurs :</strong><div class="indented"><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-811b-956f-f2659159a568"><a href="https://www.mouser.fr/ProductDetail/ams-OSRAM/AS5048B-HTSP?qs=eSfX1CQlHqrQ5nbzjAB0gA==" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">ams OSRAM AS5048B-HTSP</div><div class="bookmark-description">AS5048B-HTSP ams OSRAM Effet Hall/Capteurs magnétiques enfichables 14-Bit Rotary Pos Sensor Dig Int PWM fiche technique, inventaire et tarifs</div></div><div class="bookmark-href"><img src="https://www.mouser.fr/apple-touch-icon.png" class="icon bookmark-icon"/>https://www.mouser.fr/ProductDetail/ams-OSRAM/AS5048B-HTSP?qs=eSfX1CQlHqrQ5nbzjAB0gA==</div></div><img src="https://www.mouser.fr/images/austriamicrosystems/lrg/tssop14.jpg" class="bookmark-image"/></a><figcaption><em>Encodeur magnétique</em></figcaption></figure></div></div></p></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-8155-bd4c-dd70949d38ee" class=""><strong>Chargeur pour batteries 3.7V :</strong><div class="indented"><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-8125-99d2-f3ff565c0a22"><a href="https://www.amazon.fr/gp/product/B0BN3X7MX9/ref=ox_sc_act_title_1?smid=A2ZY4SNMU91J2Q&amp;psc=1" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">GTIWUNG 1S Batterie Chargeur USB 3.7V / 4.20V 6 Canaux, Chargement USB de la Batterie LiPo JST 1.25 JST PH 2.0 MCX MCPX Connecteurs pour Le Jouet modèle RC</div><div class="bookmark-description">GTIWUNG 1S Batterie Chargeur USB 3.7V / 4.20V 6 Canaux, Chargement USB de la Batterie LiPo JST 1.25 JST PH 2.0 MCX MCPX Connecteurs pour Le Jouet modèle RC : Amazon.fr: Jeux et Jouets</div></div><div class="bookmark-href"><img src="https://www.amazon.fr/favicon.ico" class="icon bookmark-icon"/>https://www.amazon.fr/gp/product/B0BN3X7MX9/ref=ox_sc_act_title_1?smid=A2ZY4SNMU91J2Q&amp;psc=1</div></div><img src="https://m.media-amazon.com/images/I/412zAkBY5pL._SR600%2c315_PIWhiteStrip%2cBottomLeft%2c0%2c35_PIStarRatingTHREEANDHALF%2cBottomLeft%2c360%2c-6_SR600%2c315_ZA23%2c445%2c290%2c400%2c400%2cAmazonEmberBold%2c12%2c4%2c0%2c0%2c5_SCLZZZZZZZ_FMpng_BG255%2c255%2c255.jpg" class="bookmark-image"/></a></figure></div></div></p></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-8134-a0fc-df73248211ba" class=""><strong>Conecteurs nano JST :</strong><div class="indented"><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-81e5-bef6-da65657072d8"><a href="https://www.amazon.fr/gp/product/B07NY8CQRV/ref=ox_sc_act_title_2?smid=A2ZY4SNMU91J2Q&amp;th=1" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">GTIWUNG 20 Pairs Mini Micro Jst 2.0 Ph 2 Pin Connecteur Prise 2 Broches avec Fils Câbles 80mm</div><div class="bookmark-description">Livraison gratuite dès 25 euros d&#x27;achat sur les produits GTIWUNG. Commandez GTIWUNG 20 Pairs Mini Micro Jst 2.0 Ph 2 Pin Connecteur Prise 2 Broches avec Fils Câbles 80mm parmi un grand choix de produits High-Tech sur Amazon.fr.</div></div><div class="bookmark-href"><img src="https://www.amazon.fr/favicon.ico" class="icon bookmark-icon"/>https://www.amazon.fr/gp/product/B07NY8CQRV/ref=ox_sc_act_title_2?smid=A2ZY4SNMU91J2Q&amp;th=1</div></div><img src="https://m.media-amazon.com/images/I/41CtzKCR38L._SR600%2c315_PIWhiteStrip%2cBottomLeft%2c0%2c35_PIStarRatingFOURANDHALF%2cBottomLeft%2c360%2c-6_SR600%2c315_ZA591%2c445%2c290%2c400%2c400%2cAmazonEmberBold%2c12%2c4%2c0%2c0%2c5_SCLZZZZZZZ_FMpng_BG255%2c255%2c255.jpg" class="bookmark-image"/></a></figure></div></div></p></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-81d1-bcfc-e0e338cb63cd" class="">
+</p></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-815e-b431-cff419fd28b1" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="309ad2cf-add4-819d-89fb-fcc07c768030" class=""><span style="border-bottom:0.05em solid">Mini bot projects for inspiration</span></h3></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-81e6-92a4-e95d60f3af7b"><a href="https://www.youtube.com/watch?v=OIdMkZyhx7E&amp;t=405s" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">ESP32 based omnidirectional robots w/ camera | makermoekoe</div><div class="bookmark-description">PCB robots are fun. Especially when they are omnidirectional. In this video I have built a three and a four wheeled omnidirectional PCB robot based on an ESP32-S2. It has an OV2640 camera on board which&#x27;s stream can be viewed via a webserver. As I made a mistake for the four wheeled robot it is not able to drive yet, but new PCBs are already in the lab. Next robots are based on ESP32-S3 and additionally comes with other huge features! Stay tuned!
+
+This video is sponsored by PCBWay. Get your own prototyping PCBs starting at 5$ here: https://www.pcbway.com/orderonline.aspx
+
+1:20 Omnidirectional robot simulation
+1:57 PCB overview
+3:30 PCB assembly
+6:06 Finished 3- &amp; 4-wheeled PCB
+7:01 Robot assembly
+7:45 First test
+8:42 Webserver with camera livestream
+9:58 Robot control with Picoclick
+11:23 Robot in action
+
+
+Video about the Picoclick-C3:
+https://youtu.be/2UvtLDHi9QY
+
+
+If you wanna support me and my work (Thank you so much!!):
+https://www.patreon.com/makermoekoe
+
+Links:
+Shop: https://www.tindie.com/stores/makermoekoe/
+Instagram: https://www.instagram.com/maker.moekoe
+Patreon: https://www.patreon.com/makermoekoe
+GitHub: https://github.com/makermoekoe
+Instructables: https://www.instructables.com/member/moekoe/</div></div><div class="bookmark-href"><img src="https://www.youtube.com/s/desktop/ac9e22c0/img/favicon_144x144.png" class="icon bookmark-icon"/>https://www.youtube.com/watch?v=OIdMkZyhx7E&amp;t=405s</div></div><img src="https://i.ytimg.com/vi/OIdMkZyhx7E/maxresdefault.jpg" class="bookmark-image"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-81d0-9dcc-ca0845cfa47e"><a href="https://www.youtube.com/watch?v=PsZszv4qHu4" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">Foldable 4 Wheeled Robot-Rover!</div><div class="bookmark-description">My attempt in making a Robot from 1 foldable circuit! My Electronic Kits - http://flexar.io 
+Get a free trial of Altium Designer with 365 + 25% off - https://carlbugeja.com/altium 
+PCBs manufactued at PCBWay - https://www.pcbway.com 
+
+Help me make more projects by supporting me on Patreon - https://www.patreon.com/carlbugeja
+
+This project is Open-Source and licensed with Creative Commons Attribution Share Alike 4.0 International License 
+
+Open Source Files - https://github.com/CarlBugeja
+Social Media - https://linktr.ee/CarlBugeja
+Website - http://carlbugeja.com
+
+Second YouTube Channel: https://www.youtube.com/channel/UCLZFgWn6LxmLAdzxh4R8Z7w
+
+Other Videos Related to this Project:
+https://www.youtube.com/watch?v=ezONF7bKqfs&amp;t=152s
+https://www.youtube.com/watch?v=ys8wHc_UrsU
+https://www.youtube.com/watch?v=uqKVX6po2o4&amp;t=73s
+https://www.youtube.com/watch?v=oa6sP-joAr8&amp;t=322s
+
+Learn about Altium 365, the electronics product design platform that unites PCB design, MCAD, data management, and teamwork: https://www.altium.com/altium-365 
+Free search engine for the best quality components from Octopart: https://www.octopart.com
+
+Music:
+Humbot - Wave Saver
+Bending Time - Deathkite
+Clearer Views - From Now On
+Sycamore - Lalo Brickman
+Stay Whimsical - Arthur Benson
+Unsecured Building - Craft Case
+Breaking the Safe - Christoffer Moe Ditlevsen
+Free to Speak - Golden Age Radio</div></div><div class="bookmark-href"><img src="https://www.youtube.com/s/desktop/ac9e22c0/img/favicon_144x144.png" class="icon bookmark-icon"/>https://www.youtube.com/watch?v=PsZszv4qHu4</div></div><img src="https://i.ytimg.com/vi/PsZszv4qHu4/maxresdefault.jpg" class="bookmark-image"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-81f7-8d74-ecb66cefab28"><a href="https://grabcad.com/library/robot-educacional-robbus-kidsy-1" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">Robot Educacional - Robbus Kidsy | 3D CAD Model Library | GrabCAD</div><div class="bookmark-description">Diseño 3D por Jesús Ramírez  Mándame un mensajito si necesitas algún Diseño</div></div><div class="bookmark-href"><img src="https://d1pspl52z5rk07.cloudfront.net/static/favicon.ico" class="icon bookmark-icon"/>https://grabcad.com/library/robot-educacional-robbus-kidsy-1</div></div></a></figure></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-8190-839f-ce6df303b896"><a href="https://www.instructables.com/Two-Wheel-Robot-Design-Simulate/" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">Two Wheel Robot Design &amp; Simulate</div><div class="bookmark-description">Two Wheel Robot Design &amp; Simulate: If you&#x27;ve read my other Instructables you know I have a love for LED and lighting. Another area that also simultaneously intrigues and frustrates me is robotics. Two wheeled robots are very popular as they can teach you a great deal about robotics, …</div></div><div class="bookmark-href"><img src="https://www.instructables.com/assets/img/siteassets/apple-touch-icon-512x512.png" class="icon bookmark-icon"/>https://www.instructables.com/Two-Wheel-Robot-Design-Simulate/</div></div><img src="https://content.instructables.com/FCH/REWI/ID0PSWK1/FCHREWIID0PSWK1.jpg?auto=webp&amp;frame=1" class="bookmark-image"/></a><figcaption>LCD screen above motors is an interesting idea that we could use</figcaption></figure></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-8147-b8f9-f627aa6144c9"><a href="https://www.pcbway.com/project/shareproject/Mushak_A_half_size_micromouse_f1889e61.html" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">Mushak - A half-size micromouse - Share Project - PCBWay</div><div class="bookmark-description">About The ProjectMushak is a micromouse maze solving bot. The aim of this project is to make India&#x27;s first and smallest half-size micromouse bot. &quot;Mushak&quot; in hindi means &quot;Mouse&quot;.This micromouse consis...</div></div><div class="bookmark-href"><img src="https://www.pcbway.com/favicon.ico" class="icon bookmark-icon"/>https://www.pcbway.com/project/shareproject/Mushak_A_half_size_micromouse_f1889e61.html</div></div><img src="https://pcbwayfile.s3.us-west-2.amazonaws.com/web/22/09/22/1447108458378.png" class="bookmark-image"/></a><figcaption>nice and complete design</figcaption></figure></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-81df-9786-f2036b45e976" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="309ad2cf-add4-81d4-9b12-fe684851350a" class=""><span style="border-bottom:0.05em solid">Ressources pour dimensionnement moteurs</span></h3></div><div style="display:contents" dir="ltr"><figure id="309ad2cf-add4-8151-998b-f4f3698742a0"><a href="https://medium.com/husarion-blog/10-steps-to-choosing-the-right-motors-for-your-robotic-project-bf5c4b997407" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">10 Steps to Choosing the Right Motors for Your Robotic Project</div><div class="bookmark-description">In this article I will try to explain a few key parameters which you need to take into consideration when choosing the motors for your…</div></div><div class="bookmark-href"><img src="https://miro.medium.com/v2/resize:fill:152:152/1*sHhtYhaCe2Uc3IU0IgKwIQ.png" class="icon bookmark-icon"/>https://medium.com/husarion-blog/10-steps-to-choosing-the-right-motors-for-your-robotic-project-bf5c4b997407</div></div><img src="https://miro.medium.com/v2/resize:fit:1000/0*zEjK0aEQbt724U4A" class="bookmark-image"/></a></figure></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-810b-bc24-ce36634d1289" class="">
+</p></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-8134-a17f-fe8a378fd653" class="">
+</p></div><div style="display:contents" dir="auto"><p id="309ad2cf-add4-811e-b12b-eb14494f2349" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
